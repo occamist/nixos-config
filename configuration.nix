@@ -174,7 +174,7 @@ in
       micro
       nil
       nixd
-      nodejs_24
+      nodejs_26
       (papirus-icon-theme.override { color = "paleorange"; })
       pnpm_12
       python314
