@@ -151,6 +151,7 @@ in
       asciiquarium
       btop
       pkgs-latest.claude-code
+      pkgs-latest.codex
       discord
       docker-buildx
       docker-compose
@@ -162,6 +163,7 @@ in
       gcov2lcov
       gh
       go_1_27
+      godot_4_7
       golangci-lint
       gnumake
       helm
