@@ -1,5 +1,7 @@
 # My own bespoke NixOS
 
+![nixos](https://img.shields.io/badge/NixOS-000000.svg?style=for-the-badge&logo=NixOS&logoColor=yellow)
+
 Ash nazg durbatulûk!
 
 ![wallpaper](./assets/ring.jpeg)
