@@ -42,22 +42,19 @@
         "type": "github"
       }
     },
-    "keyboard-app": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
+    "keyboard-app-src": {
+      "flake": false,
       "locked": {
-        "lastModified": 1794611607,
-        "narHash": "sha256-sTLk+njkhltLotquXLvbyFposDS8Y4+8+Qm2Sz6P320=",
+        "lastModified": 1778937746,
+        "narHash": "sha256-bALtcwzDVHxhvwL6YOvkBdI0IBQsJV9VzWOtUxUx37g=",
         "owner": "occamist",
         "repo": "keyboard-app",
-        "rev": "ca110e4d5dc7d57fcbbc22eac28a4b318456d74e",
+        "rev": "8b024e089495591da16b9afedf627516be258bcb",
         "type": "github"
       },
       "original": {
         "owner": "occamist",
+        "ref": "v0.4.0",
         "repo": "keyboard-app",
         "type": "github"
       }
@@ -118,7 +115,7 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "keyboard-app": "keyboard-app",
+        "keyboard-app-src": "keyboard-app-src",
         "nixpkgs": "nixpkgs",
         "nixpkgs-latest": "nixpkgs-latest",
         "nur": "nur",

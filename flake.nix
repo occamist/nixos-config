@@ -15,16 +15,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    keyboard-app = {
-      url = "github:occamist/keyboard-app";
-      inputs.nixpkgs.follows = "nixpkgs";
+    keyboard-app-src = {
+      url = "github:occamist/keyboard-app/v0.4.0";
+      flake = false;
     };
 
     tori-src = {
       url = "github:LeoRiether/tori/v0.2.6";
-      # Tori ships no flake. Pinned to a tag, so `nix flake update`
-      # re-resolves to the same commit and can never move it; bump by editing the
-      # tag here.
       flake = false;
     };
   };
@@ -48,6 +45,7 @@
             nixpkgs.overlays = [
               (final: _prev: {
                 tori = final.callPackage ./pkgs/tori { src = inputs.tori-src; };
+                keyboard-app = final.callPackage ./pkgs/keyboard-app { src = inputs.keyboard-app-src; };
               })
             ];
           }

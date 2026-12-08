@@ -125,6 +125,7 @@ in
       thunderbird
       gnome-tweaks
       impression
+      keyboard-app
       kooha
       libreoffice
       mpv
@@ -153,6 +154,7 @@ in
       dust
       fastfetch
       fd
+      pkgs-latest.fetch
       fzf
       gcc
       gcov2lcov
@@ -192,11 +194,7 @@ in
       blur-my-shell
       caffeine
       status-icons
-    ])
-    ++ [
-      pkgs-latest.fetch
-      inputs.keyboard-app.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
+    ]);
 
   # --- Nerd Fonts
   fonts.packages =
