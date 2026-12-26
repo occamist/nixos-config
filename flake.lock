@@ -45,16 +45,16 @@
     "keyboard-app-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1778937746,
-        "narHash": "sha256-bALtcwzDVHxhvwL6YOvkBdI0IBQsJV9VzWOtUxUx37g=",
+        "lastModified": 1798242884,
+        "narHash": "sha256-avgm6Gr2ueXQ3DkXpaf2sf925T2/ezRP/jx8TOMWpAw=",
         "owner": "occamist",
         "repo": "keyboard-app",
-        "rev": "8b024e089495591da16b9afedf627516be258bcb",
+        "rev": "305a19bbcc4675d888b89631241f59bf5e71fb5f",
         "type": "github"
       },
       "original": {
         "owner": "occamist",
-        "ref": "v0.4.0",
+        "ref": "v0.5.0",
         "repo": "keyboard-app",
         "type": "github"
       }
@@ -99,11 +99,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798239226,
-        "narHash": "sha256-YNubOsDHTM8o680qSE15DfwBLiGGz4uNiCye0y4jvwI=",
+        "lastModified": 1798243577,
+        "narHash": "sha256-dbfwdvVxLI8sAoK/sr+SXmgxlUGviqpmfzYX39Cchsw=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "8518b305b9d7cd8675dfc6275de42d28a829b7f1",
+        "rev": "672f38a8f8a0785b33797195765087594855ee18",
         "type": "github"
       },
       "original": {

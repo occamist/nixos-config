@@ -16,7 +16,7 @@
     };
 
     keyboard-app-src = {
-      url = "github:occamist/keyboard-app/v0.4.0";
+      url = "github:occamist/keyboard-app/v0.5.0";
       flake = false;
     };
 
