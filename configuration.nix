@@ -160,7 +160,7 @@ in
       gcov2lcov
       gh
       go_1_27
-      godot_4_7
+      godot_4_8
       golangci-lint
       gnumake
       helm
