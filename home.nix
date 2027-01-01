@@ -231,6 +231,10 @@ in
       settings."browser.newtabpage.activity-stream.showWeather" = false; # Weather widget
       settings."browser.newtabpage.activity-stream.logowordmark.alwaysVisible" = false; # Firefox logo/wordmark (still shows unless all sections above are also disabled)
 
+      # Thai text uses font Sarabun.
+      settings."font.name.serif.th" = "Sarabun";
+      settings."font.name.sans-serif.th" = "Sarabun";
+
       # Hide the Bookmarks.
       settings."browser.toolbars.bookmarks.visibility" = "never";
 
