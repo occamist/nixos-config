@@ -64,6 +64,54 @@ in
     };
   };
 
+  # --- Rclone
+  programs.rclone = {
+    enable = true;
+    # Akamai Object Storage
+    remotes.linode = {
+      config = {
+        type = "s3";
+        provider = "Linode";
+        endpoint = "https://gb-lon-1.linodeobjects.com";
+        no_check_bucket = true;
+      };
+      secrets = {
+        access_key_id = "/home/occamist/.config/deja-dup-secrets/linode-access-key-id";
+        secret_access_key = "/home/occamist/.config/deja-dup-secrets/linode-secret-access-key";
+      };
+    };
+    # Cloudflare Object Storage
+    remotes.r2 = {
+      config = {
+        type = "s3";
+        provider = "Cloudflare";
+        region = "auto";
+        endpoint = "https://0e51fe9f5e92b888ced6bb68c91fc6f0.r2.cloudflarestorage.com";
+        no_check_bucket = true;
+      };
+      secrets = {
+        access_key_id = "/home/occamist/.config/deja-dup-secrets/r2-access-key-id";
+        secret_access_key = "/home/occamist/.config/deja-dup-secrets/r2-secret-access-key";
+      };
+    };
+    # Writes to both buckets at once.
+    remotes.both.config = {
+      type = "union";
+      upstreams = "r2:london-eye linode:london-eye";
+      create_policy = "all";
+    };
+  };
+
+  # Create missing key files empty, so rclone-config can't fail on them.
+  # Keep this list in step with the "secrets" above.
+  systemd.user.tmpfiles.rules = [
+    "d %h/.config/deja-dup-secrets 0700 - - -"
+    "f %h/.config/deja-dup-secrets/r2-access-key-id 0600 - - -"
+    "f %h/.config/deja-dup-secrets/r2-secret-access-key 0600 - - -"
+    "f %h/.config/deja-dup-secrets/linode-access-key-id 0600 - - -"
+    "f %h/.config/deja-dup-secrets/linode-secret-access-key 0600 - - -"
+  ];
+
   # --- GNOME extensions & settings
   dconf.settings = {
     "org/gnome/shell" = {
@@ -101,6 +149,28 @@ in
     "org/gnome/nautilus/preferences" = {
       default-folder-viewer = "icon-view";
       search-filter-time-type = "last_modified";
+    };
+    "org/gnome/deja-dup" = {
+      backend = "rclone";
+      include-list = [
+        "$HOME/Documents"
+        "$HOME/Downloads"
+        "$HOME/Music/tori"
+        "$HOME/Notes"
+        "$HOME/Pictures"
+        "$HOME/Videos/Kooha"
+      ];
+      exclude-list = [
+        "$TRASH"
+        "$HOME/Documents/WP-projects.7z"
+      ];
+      periodic = true;
+      periodic-period = 7;
+      delete-after = 90; # keep backups at least 3 months
+    };
+    "org/gnome/deja-dup/rclone" = {
+      remote = "both"; # multiple buckets are named as "remotes.both" above
+      folder = "angmar";
     };
     "org/gnome/Geary" = {
       spell-check-languages = [ "en_GB" ];
